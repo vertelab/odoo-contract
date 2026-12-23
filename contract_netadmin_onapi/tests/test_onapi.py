@@ -160,7 +160,6 @@ class TestOnapiClient(OnapiTestBase):
 
     def test_14_payload_mandatory_fields_per_operation(self):
         client = self.env["onapi.client"]
-        line_model = self.env["contract.line"]
         # ACTIVATE: accessId + service
         order = self._make_order(operation="ACTIVATE")
         payload = client.build_payload(order)

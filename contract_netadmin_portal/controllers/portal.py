@@ -14,9 +14,6 @@ class NetadminPortal(CustomerPortal):
                 type="http", auth="user", website=True)
     def portal_bredband(self, page=1, **kw):
         partner = request.env.user.partner_id
-        closed = request.env.ref(
-            "base.group_portal", raise_if_not_found=False
-        )
         contract_obj = request.env["contract.contract"].sudo()
         contracts = contract_obj.search([
             ("message_partner_ids", "in", [partner.id]),

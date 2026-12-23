@@ -147,7 +147,7 @@ class TestNetadminModels(TestNetadminBase):
         self.assertEqual(self.contract.netadmin_access_id, self.access)
         self.assertEqual(self.contract.netadmin_network_id, self.network)
         self.assertTrue(self.contract.netadmin_order_count == 0)
-        order = self._make_order(line=self._make_line())
+        self._make_order(line=self._make_line())
         self.contract.invalidate_recordset()
         self.assertEqual(self.contract.netadmin_order_count, 1)
         action = self.contract.action_show_netadmin_orders()
