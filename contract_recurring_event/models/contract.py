@@ -62,14 +62,14 @@ class Contract(models.Model):
         string='Start',
         required=True, 
         tracking=True, 
-        default='_default_start',
+        default=lambda self: fields.Datetime.now(),
         help="Start date of an event, without time for full days events")
 
     stop = fields.Datetime(
         string='Stop',
         required=True, 
         tracking=True, 
-        default='_default_stop',
+        default=lambda self: fields.Datetime.now() + relativedelta(hours=1),
         readonly=False, 
         store=True,
         help="Stop date of an event, without time for full days events")

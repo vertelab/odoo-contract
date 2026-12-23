@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_netadmin_contract_contract_form_view" model="ir.ui.view">
+        <field name="name">contract.contract.form.netadmin</field>
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="netadmin_access_id" invisible="contract_type == 'purchase'"/>
+                <field name="netadmin_network_id" invisible="not netadmin_access_id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_show_netadmin_orders" type="object" icon="fa-exchange" class="oe_stat_button" invisible="not netadmin_access_id">
+                    <field string="Netadmin orders" name="netadmin_order_count" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='contract_line_ids']/list/field[@name='product_id']" position="after">
+                <field name="netadmin_service" optional="show"/>
+                <field name="netadmin_subscription_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="contract_netadmin_contract_line_template_form_view" model="ir.ui.view">
+        <field name="name">contract.line.form.netadmin</field>
+        <field name="model">contract.line</field>
+        <field name="inherit_id" ref="contract.contract_line_form_view"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="netadmin_service"/>
+                <field name="netadmin_subscription_id"/>
+                <field name="netadmin_sp_subscription_id"/>
+                <field name="netadmin_sp_reference"/>
+                <field name="netadmin_is_suspended"/>
+            </field>
+        </field>
+    </record>
+</odoo>

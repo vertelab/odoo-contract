@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_netadmin_network_manager,netadmin.network manager,model_netadmin_network,account.group_account_manager,1,1,1,1
+access_netadmin_network_user,netadmin.network user,model_netadmin_network,account.group_account_invoice,1,0,0,0
+access_netadmin_access_manager,netadmin.access manager,model_netadmin_access,account.group_account_manager,1,1,1,1
+access_netadmin_access_user,netadmin.access user,model_netadmin_access,account.group_account_invoice,1,0,0,0
+access_netadmin_access_portal,netadmin.access portal,model_netadmin_access,base.group_portal,1,0,0,0
+access_netadmin_order_manager,netadmin.order manager,model_netadmin_order,account.group_account_manager,1,1,1,1
+access_netadmin_order_user,netadmin.order user,model_netadmin_order,account.group_account_invoice,1,1,1,0
+access_netadmin_order_portal,netadmin.order portal,model_netadmin_order,base.group_portal,1,1,1,0
+access_netadmin_order_event_manager,netadmin.order.event manager,model_netadmin_order_event,account.group_account_manager,1,0,1,0
+access_netadmin_order_event_user,netadmin.order.event user,model_netadmin_order_event,account.group_account_invoice,1,0,1,0
+access_netadmin_order_event_portal,netadmin.order.event portal,model_netadmin_order_event,base.group_portal,1,0,0,0

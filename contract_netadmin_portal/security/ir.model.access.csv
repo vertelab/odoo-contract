@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_netadmin_order_wizard_portal,netadmin.order.wizard portal,model_netadmin_order_wizard,base.group_portal,1,1,1,1

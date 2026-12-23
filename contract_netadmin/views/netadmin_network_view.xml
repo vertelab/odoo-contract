@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="netadmin_network_list_view" model="ir.ui.view">
+        <field name="name">netadmin.network.list</field>
+        <field name="model">netadmin.network</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="owner_partner_id"/>
+                <field name="is_own_network"/>
+                <field name="api_base_url"/>
+            </list>
+        </field>
+    </record>
+    <record id="netadmin_network_form_view" model="ir.ui.view">
+        <field name="name">netadmin.network.form</field>
+        <field name="model">netadmin.network</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="owner_partner_id"/>
+                            <field name="is_own_network"/>
+                        </group>
+                        <group>
+                            <field name="api_base_url"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_netadmin_network" model="ir.actions.act_window">
+        <field name="name">Netadmin networks</field>
+        <field name="res_model">netadmin.network</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

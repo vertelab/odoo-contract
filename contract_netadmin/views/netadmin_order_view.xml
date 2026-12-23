@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="netadmin_order_list_view" model="ir.ui.view">
+        <field name="name">netadmin.order.list</field>
+        <field name="model">netadmin.order</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state in ('draft','ready','sent','received','in_progress')" decoration-success="state == 'done_success'" decoration-danger="state == 'done_failed'" decoration-warning="state == 'unknown'">
+                <field name="create_date" string="Created"/>
+                <field name="access_id"/>
+                <field name="service"/>
+                <field name="operation"/>
+                <field name="state" widget="badge"/>
+                <field name="partner_id"/>
+                <field name="contract_id"/>
+                <field name="retry_count"/>
+                <field name="api_order_id"/>
+                <field name="last_error" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="netadmin_order_form_view" model="ir.ui.view">
+        <field name="name">netadmin.order.form</field>
+        <field name="model">netadmin.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="access_id"/>
+                            <field name="network_id"/>
+                            <field name="service"/>
+                            <field name="operation"/>
+                            <field name="product_id"/>
+                            <field name="contract_line_id"/>
+                        </group>
+                        <group>
+                            <field name="api_order_id"/>
+                            <field name="api_state"/>
+                            <field name="subscription_id"/>
+                            <field name="sp_subscription_id"/>
+                            <field name="sp_reference"/>
+                            <field name="delivered_date"/>
+                            <field name="applied"/>
+                        </group>
+                    </group>
+                    <group string="Queue">
+                        <field name="retry_count"/>
+                        <field name="max_retries"/>
+                        <field name="next_attempt_at"/>
+                        <field name="last_error_class"/>
+                        <field name="last_error"/>
+                        <field name="idempotency_key"/>
+                    </group>
+                    <group string="Payload">
+                        <field name="payload"/>
+                    </group>
+                    <notebook>
+                        <page name="events" string="Events">
+                            <field name="event_ids">
+                                <list>
+                                    <field name="occurred_at"/>
+                                    <field name="source"/>
+                                    <field name="state"/>
+                                    <field name="event_ref"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="netadmin_order_search_view" model="ir.ui.view">
+        <field name="name">netadmin.order.search</field>
+        <field name="model">netadmin.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="access_id"/>
+                <field name="service"/>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="api_order_id"/>
+                <filter name="open" string="Open" domain="[('state','in',('draft','ready','sent','received','in_progress'))]"/>
+                <filter name="failed" string="Failed" domain="[('state','=','done_failed')]"/>
+                <filter name="unknown" string="Unknown" domain="[('state','=','unknown')]"/>
+                <group>
+                    <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                    <filter name="group_operation" string="Operation" context="{'group_by':'operation'}"/>
+                    <filter name="group_network" string="Network" context="{'group_by':'network_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_netadmin_order" model="ir.actions.act_window">
+        <field name="name">Netadmin orders</field>
+        <field name="res_model">netadmin.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

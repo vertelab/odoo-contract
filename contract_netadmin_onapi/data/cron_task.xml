@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Cron tasks, NOT ir.cron: the cron_tick engine owns scheduling. -->
+        <record id="cron_netadmin_send_orders" model="cron.task">
+            <field name="name">Netadmin: send ON-API orders</field>
+            <field name="technical_name">netadmin_send_orders</field>
+            <field name="model_name">netadmin.order</field>
+            <field name="method_name">_cron_send_orders</field>
+            <field name="cadence">min</field>
+            <field name="module">contract_netadmin_onapi</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="cron_netadmin_poll_order_events" model="cron.task">
+            <field name="name">Netadmin: poll ON-API order events</field>
+            <field name="technical_name">netadmin_poll_order_events</field>
+            <field name="model_name">netadmin.order</field>
+            <field name="method_name">_cron_poll_order_events</field>
+            <field name="cadence">min</field>
+            <field name="module">contract_netadmin_onapi</field>
+            <field name="sequence">41</field>
+        </record>
+    </data>
+</odoo>

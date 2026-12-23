@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_bredband"
+              name="Mina sidor: Bredband">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="False"/>
+            <h4>Bredband</h4>
+            <t t-if="contracts">
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Avtal</th><th>Tjänst</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="contracts" t-as="contract">
+                            <tr>
+                                <td>
+                                    <a t-att-href="'/my/bredband/%s' % contract.id">
+                                        <t t-esc="contract.name"/>
+                                    </a>
+                                </td>
+                                <td>
+                                    <t t-foreach="contract.contract_line_ids" t-as="line">
+                                        <div t-esc="line.product_id.name or line.name"/>
+                                    </t>
+                                </td>
+                                <td>
+                                    <t t-foreach="contract.contract_line_ids" t-as="line">
+                                        <span t-esc="line.state"/>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </t>
+            <p t-else="">Du har inga bredbandsavtal ännu.</p>
+
+            <t t-if="orders">
+                <h5>Pågående beställningar</h5>
+                <ul>
+                    <t t-foreach="orders" t-as="order">
+                        <li>
+                            <t t-esc="order.operation"/>
+                            <t t-esc="order.service"/>
+                            —
+                            <t t-esc="order.state"/>
+                        </li>
+                    </t>
+                </ul>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_bredband_detail"
+              name="Mina sidor: Bredband, avtal">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="False"/>
+            <h4><t t-esc="contract.name"/></h4>
+            <p>
+                <a t-att-href="'/my/bredband/order/%s?operation=ACTIVATE' % contract.id">
+                    Beställ ny tjänst
+                </a>
+                |
+                <a t-att-href="'/my/bredband/order/%s?operation=DEACTIVATE' % contract.id">
+                    Säg upp
+                </a>
+            </p>
+            <table class="table table-sm">
+                <thead>
+                    <tr><th>Tjänst</th><th>Status</th><th>Start</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="lines" t-as="line">
+                        <tr>
+                            <td t-esc="line.product_id.name or line.name"/>
+                            <td t-esc="line.state"/>
+                            <td t-esc="line.date_start"/>
+                            <td>
+                                <a t-att-href="'/my/bredband/order/%s?operation=CHANGE&amp;line=%s' % (contract.id, line.id)">
+                                    Byt tjänst
+                                </a>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </t>
+    </template>
+
+    <template id="portal_bredband_order"
+              name="Mina sidor: Beställning">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="False"/>
+            <h4>Beställ</h4>
+            <p t-if="error" class="alert alert-danger" t-esc="error"/>
+            <form method="post" t-att-action="'/my/bredband/order/%s' % contract.id">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="mb-3">
+                    <label>Åtgärd</label>
+                    <select name="operation" class="form-select">
+                        <option value="ACTIVATE">Beställ ny tjänst</option>
+                        <option value="CHANGE">Byt tjänst</option>
+                        <option value="DEACTIVATE">Säg upp</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Produkt (valfritt)</label>
+                    <select name="product_id" class="form-select">
+                        <option value="">—</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Skicka</button>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_bredband_menu" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Bredband</t>
+                <t t-set="url" t-value="'/my/bredband'"/>
+                <t t-set="placeholder_count" t-value="'bredband_count'"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>
